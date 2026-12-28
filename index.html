@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>TaraRide</title>
   <link rel="manifest" href="./manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -2361,8 +2362,11 @@
 
     function initTouchSortable() {
       const listEl = document.getElementById('itineraryList');
+      if (sortableInstance) {
+        try { sortableInstance.destroy(); } catch (e) {}
+        sortableInstance = null;
+      }
       if (!listEl || typeof Sortable === 'undefined') return;
-      if (sortableInstance) sortableInstance.destroy();
       if (appData.dayFilter !== 'All') return;
 
       sortableInstance = Sortable.create(listEl, {
@@ -2378,7 +2382,7 @@
           appData.itinerary.splice(evt.newIndex, 0, moved);
           editingTarget = null;
           saveState();
-          renderCurrentTab();
+          setTimeout(() => renderCurrentTab(), 0);
         }
       });
     }
