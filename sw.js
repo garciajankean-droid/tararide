@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tararide-v1';
+const CACHE_NAME = 'tararide-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -23,9 +23,15 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   // Always let API calls go to network
-  if (event.request.url.includes('script.google.com') || event.request.url.includes('open-meteo.com')) {
-    return;
-  }
+  if (
+  event.request.url.includes('script.google.com') ||
+  event.request.url.includes('open-meteo.com') ||
+  event.request.url.includes('cdn.tailwindcss.com') ||
+  event.request.url.includes('cdnjs.cloudflare.com') ||
+  event.request.url.includes('cdn.jsdelivr.net')
+) {
+  return;
+}
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request).catch(() => caches.match('./index.html')))
   );
